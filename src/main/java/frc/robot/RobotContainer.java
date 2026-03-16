@@ -85,6 +85,7 @@ private void configureBindings() {
     mechaController.x().toggleOnTrue(new IntakeCommand(false));
     mechaController.pov(0).whileTrue(new IntakeCommand(true));
     mechaController.rightBumper().onTrue(new DownIntakeCommand());
+    mechaController.rightBumper().whileTrue( new IntakeCommad(true).alongwith(new BeltCommand(), new ShooterCommand())); //Parallel Command Group
     mechaController.leftBumper().onTrue(new UpIntakeCommand());
     mechaController.a().toggleOnTrue(new InstantCommand(() -> ShooterSubsystem.getInstance().toggleSetpoint()));
     //----------------------------------DriverController-----------------------------------
